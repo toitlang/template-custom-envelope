@@ -100,11 +100,21 @@ clean:
 .PHONY: init
 init: $(BUILD_ROOT)/sdkconfig.defaults $(BUILD_ROOT)/partitions.csv
 
+# The files contain the configuration of the project once they are committed.
+# They must not be replaced when 'init' runs again, for example on a CI server.
+define copy-unless-exists
+	@if [[ -f "$@" ]]; then \
+		echo "Keeping the existing $@. Delete it to start from the default for '$(IDF_TARGET)'."; \
+	else \
+		cp "$(1)" "$@"; \
+	fi
+endef
+
 $(BUILD_ROOT)/sdkconfig.defaults: initialize-submodules
-	@cp $(TOIT_ROOT)/toolchains/$(IDF_TARGET)/sdkconfig.defaults $@
+	$(call copy-unless-exists,$(TOIT_ROOT)/toolchains/$(IDF_TARGET)/sdkconfig.defaults)
 
 $(BUILD_ROOT)/partitions.csv: initialize-submodules
-	@cp $(TOIT_ROOT)/toolchains/$(IDF_TARGET)/partitions.csv $@
+	$(call copy-unless-exists,$(TOIT_ROOT)/toolchains/$(IDF_TARGET)/partitions.csv)
 
 .PHONY: diff
 diff:
