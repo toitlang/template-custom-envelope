@@ -66,6 +66,9 @@ After initialization you should have the files `sdkconfig.defaults` and `partiti
 folder. Together with the `sdkconfig` file, which is created when building, these files should be
 checked into your repository.
 
+Running `make init` again doesn't change existing files. If you want to switch to a different chip, or
+start with the default configuration of a newer Toit version, delete the files first.
+
 ### Configuration
 * Adjust or remove the C components in the `components` folder.
 * Run `make menuconfig` to configure the build.
